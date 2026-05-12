@@ -320,6 +320,10 @@ h1 .name {
     backdrop-filter: blur(10px); */
 }
 
+#about {
+    padding: 0 1rem;
+}
+
 #about p {
     margin-bottom: 1rem;
     /* line-height: 1.7; */
