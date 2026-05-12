@@ -2,7 +2,7 @@
     --main-bg: #fafafa;
     /* --main-text-color: #121212; */
     --main-text: #4d5874;
-    --heading-text: #121212;
+    --heading-text: #323239;
     --gray-border: #cecece;
     /* --color-primary: #bf94ff;
     --color-secondary: #ff79c6;
@@ -14,10 +14,19 @@
     --color-tertiary: #93c5fd;
 }
 
+/* text utilities */
 .yeseva-one-regular {
     font-family: "Yeseva One", serif;
     font-weight: 400;
     font-style: normal;
+}
+
+.text-regular {
+    font-weight: 400;
+}
+
+.text-bold {
+    font-weight: 600;
 }
 
 *,
@@ -176,14 +185,131 @@ footer {
 
 section {
     scroll-margin-top: 44px;
+    margin: 3rem 2rem;
 }
 
-h1,
 h2 {
     color: var(--heading-text);
     font-weight: 400;
     font-family: "Yeseva One", Georgia, serif;
 }
+
+.button-gradient {
+    padding: 0.5rem 1.2rem;
+    margin: 0.2rem;
+    border: none;
+    outline: none;
+    border-radius: 20px;
+    display: inline-block;
+    text-decoration: none;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1em;
+    color: #fefefe;
+    background: linear-gradient(
+        135deg,
+        var(--color-tertiary),
+        var(--color-primary),
+        var(--color-secondary)
+    );
+    transition: all 150ms ease-in;
+}
+
+.button-gradient:hover {
+    border-radius: 12px;
+    transform: scale(1.05);
+}
+
+/* hero section */
+
+#hero {
+    text-align: center;
+    width: clamp(280px, 60%, 500px);
+    margin: 3rem auto;
+}
+
+h1 {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+
+    color: var(--heading-text);
+    font-weight: 400;
+    font-family: "Yeseva One", Georgia, serif;
+    font-size: 2.2rem;
+    /* text-shadow: 1px 1px 1px rgba(141, 141, 141, 0.1); */
+}
+
+h1 span {
+    text-align: center;
+    align-self: center;
+    /* width: fit-content; */
+}
+
+h1 .name {
+    font-size: 2.8rem;
+
+    background: linear-gradient(
+        to right,
+        var(--color-secondary),
+        var(--color-primary-dark),
+        var(--color-tertiary)
+    );
+
+    /* clip to text only */
+    -webkit-background-clip: text;
+    background-clip: text;
+    /* transparent text color to show background*/
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    /* -webkit-text-stroke: 0.4px var(--heading-text); */
+
+    /* width: fit-content;
+    background-size: contain;
+    background-position: center; */
+    /* display: inline-block; */
+}
+
+#hero > * {
+    margin-bottom: 0.4rem;
+}
+
+#hero p {
+    margin-bottom: 0.2rem;
+}
+
+#hero img {
+    /* width: 30%;
+    max-width: 200px; */
+    width: clamp(100px, 40%, 200px);
+    border-radius: 100%;
+
+    box-shadow: 0px 4px 23px 1px rgba(77, 77, 87, 0.19);
+    -webkit-box-shadow: 0px 4px 23px 1px rgba(77, 77, 87, 0.19);
+    -moz-box-shadow: 0px 4px 23px 1px rgba(77, 77, 87, 0.19);
+}
+
+.pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: 0.9em;
+    justify-content: center;
+}
+
+.pills span {
+    padding: 0.3rem 1rem;
+    border: var(--gray-border) 1px solid;
+    border-radius: 18px;
+    background-color: color-mix(in srgb, var(--main-bg), transparent 40%);
+    /* -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px); */
+}
+
+/* #hero .button-gradient {
+    text-decoration: none;
+} */
 
 /* responsive media queries */
 /* Extra small devices (phones, 600px and down) */
@@ -200,6 +326,10 @@ h2 {
 
 /* Medium devices (landscape tablets, 768px and up) */
 @media only screen and (min-width: 768px) {
+    h1 {
+        display: block;
+        /* text-align: center; */
+    }
 }
 
 /* Large devices (laptops/desktops, 992px and up) */
