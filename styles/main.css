@@ -41,6 +41,7 @@ html {
     font-family: "Nunito Sans", Helvetica, sans-serif;
     color: var(--main-text);
     scrollbar-gutter: stable;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -184,7 +185,7 @@ footer {
 /* main sections */
 
 section {
-    scroll-margin-top: 44px;
+    scroll-margin-top: 91px;
     margin: 3rem 2rem;
 }
 
@@ -336,6 +337,10 @@ h1 .name {
 @media only screen and (min-width: 992px) {
     html {
         font-size: 112.5%; /* 18px */
+    }
+
+    section {
+        scroll-margin-top: 51px;
     }
 }
 
