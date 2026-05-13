@@ -366,7 +366,8 @@ h1 .name {
 }
 
 #skills svg {
-    fill: var(--color-primary-dark);
+    stroke: var(--color-primary-dark);
+    /* fill: var(--color-primary-dark); */
 }
 
 #skills ul {
