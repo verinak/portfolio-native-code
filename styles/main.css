@@ -322,6 +322,7 @@ h1 .name {
 
 #about {
     padding: 0 1rem;
+    width: clamp(280px, 65%, 800px);
 }
 
 #about p {
@@ -487,6 +488,75 @@ h1 .name {
 .card-content button:hover svg {
     transform: rotate(45deg);
 }
+
+#contact {
+    /* width: clamp(280px, 60%, 800px); */
+    /* padding: 0 2.6rem; */
+    /* text-align: center; */
+}
+
+#contact > * {
+    margin-bottom: 1rem;
+}
+
+#contact button {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: auto;
+    margin-bottom: 1rem;
+}
+
+#contact button span {
+    position: relative;
+    /* background-color: red; */
+    display: flex;
+    align-items: center;
+}
+
+#icon-copied {
+    position: absolute;
+    inset: 0;
+    /* right: 1.2rem; */
+}
+
+#icon-copy,
+#icon-copied {
+    opacity: 0;
+    transition: opacity 200ms ease-in;
+    /* display: none; */
+}
+
+#icon-copy.visible,
+#icon-copied.visible {
+    opacity: 1;
+    /* display: inline; */
+}
+
+#contact .pills span {
+    display: flex;
+    align-items: center;
+    border-radius: 100%;
+    padding: 0.8rem;
+}
+
+#contact a {
+    text-decoration: none;
+    color: var(--main-text);
+    transform: scale(1);
+    transition: all 150ms ease-in-out;
+}
+
+#contact a:hover {
+    transform: scale(1.1);
+}
+
+/* 
+#contact button svg {
+    background-color: #fefefe88;
+    border-radius: 100%;
+    padding: 0.4rem;
+} */
 
 /* responsive media queries */
 /* Extra small devices (phones, 600px and down) */
