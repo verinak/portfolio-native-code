@@ -380,6 +380,114 @@ h1 .name {
     color: var(--color-primary-dark);
 }
 
+#work {
+    /* width: clamp(280px, 90%, 800px); */
+    width: 90%;
+    padding: 0 1rem;
+}
+
+#work > div {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+    /* grid-template-rows: repeat(3, 1fr); */
+    grid-auto-rows: max-content;
+    /* margin: 0 2rem; */
+}
+
+.project-card {
+    /* flex: 1; */
+    /* min-width: 300px; */
+    /* border: 1px solid red; */
+    display: flex;
+    flex-direction: column;
+    text-align: start;
+    overflow: hidden;
+    border: color-mix(in srgb, var(--color-primary-dark), transparent 60%) 1px
+        solid;
+    border-radius: 20px;
+    background-color: color-mix(in srgb, var(--main-bg), transparent 20%);
+    backdrop-filter: 10px;
+}
+
+.card-image {
+    height: 12rem;
+    /* height: clamp(160px, 15vw, 200px); */
+    border-bottom: color-mix(
+            in srgb,
+            var(--color-primary-dark),
+            transparent 60%
+        )
+        1px solid;
+}
+.card-image img {
+    /* width: 100px; */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-content {
+    flex: 1;
+    /* border: 1px solid red; */
+    padding: 0.6rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: space-between; */
+}
+
+.card-content > * {
+    margin-bottom: 0.6rem;
+}
+
+.card-content .description {
+    /* border: 1px solid blue; */
+    flex: 1;
+    /* flex-grow: 2; */
+}
+
+.card-content .pills {
+    font-size: 0.8rem;
+    justify-content: flex-start;
+}
+
+.card-content .pills span {
+    padding: 0.1rem 0.9rem;
+    border: solid color-mix(in srgb, var(--color-primary-dark), transparent 60%)
+        1px;
+    background-color: color-mix(
+        in srgb,
+        var(--color-primary-dark),
+        transparent 90%
+    );
+}
+
+.card-content button {
+    border: none;
+    outline: none;
+    background-color: transparent;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 650;
+    color: var(--color-primary-darker);
+    padding: 0;
+    margin-top: 1rem;
+    /* display: inline-block; */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    width: fit-content;
+}
+
+.card-content button svg {
+    transition: all 150ms ease;
+}
+
+.card-content button:hover svg {
+    transform: rotate(45deg);
+}
+
 /* responsive media queries */
 /* Extra small devices (phones, 600px and down) */
 @media only screen and (max-width: 600px) {
@@ -390,6 +498,13 @@ h1 .name {
     nav ul {
         justify-content: center;
         gap: 90px;
+    }
+
+    #work > div {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: 1fr;
+        grid-auto-rows: auto;
+        margin: 0;
     }
 }
 
@@ -416,6 +531,13 @@ h1 .name {
 
     section {
         scroll-margin-top: 51px;
+    }
+
+    #work > div {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: 1fr;
+        grid-auto-rows: auto;
+        margin: 0;
     }
 }
 
