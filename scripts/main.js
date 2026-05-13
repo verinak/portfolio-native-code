@@ -1,3 +1,13 @@
+let showNavbar = false;
+
+const toggleNavbar = () => {
+    const navbar = document.querySelector("#mobile-nav");
+    showNavbar = !showNavbar;
+    showNavbar
+        ? navbar.classList.add("visible")
+        : navbar.classList.remove("visible");
+};
+
 const copyIcon = (event) => {
     const copyIcon = document.getElementById("icon-copy");
     const copiedIcon = document.getElementById("icon-copied");
@@ -116,17 +126,29 @@ const closeDetailsModal = () => {
 };
 
 // When the user clicks anywhere outside of the modal, close it
+// and close nav menu when user clicks outside
 window.onclick = (event) => {
     // console.log(event.target);
     // if user clicks the modal div (background) not modal-content
     if (event.target == detailsModal) {
         closeDetailsModal();
     }
+    // close navbar
+    if (showNavbar) {
+        if (document.querySelector("#show-menu").contains(event.target)) return;
+        // if (document.querySelector("#mobile-nav").contains(event.target))
+        //     return;
+        toggleNavbar();
+    }
 };
 
 // Close if user pressed Esc key
 document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
+        if (showNavbar) {
+            toggleNavbar();
+        }
+
         if (detailsModal.style.display === "none") return;
         closeDetailsModal();
     }

@@ -59,42 +59,81 @@ main {
 /* header */
 
 header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    /* gap: 0.5rem; */
     position: sticky;
     top: 0;
     background-color: color-mix(in srgb, var(--main-bg), transparent 50%);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border-bottom: var(--gray-border) 1px solid;
+    /* padding: 0.8rem 1.2rem; */
+    padding: 0 1.2rem;
+    display: flex;
+    /* flex-wrap: wrap; */
+    align-items: center;
+    gap: 1.2rem;
 }
 
-header span {
-    padding: 0.8rem 1.2rem;
+header #show-menu {
+    border: none;
+    outline: none;
+    background-color: transparent;
+    font: inherit;
+    color: var(--main-text);
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 0; /* instead of header padding, this way i can calculate nav top offset based on button height */
 }
 
-header span a {
+header .title a {
     text-decoration: none;
+    font-size: 1.2rem;
     color: var(--heading-text);
 }
 
 nav {
-    flex: 1;
     font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#desktop-nav {
+    display: none;
+}
+
+#mobile-nav {
+    /* display: none; */
+    background-color: color-mix(in srgb, var(--main-bg), transparent 50%);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: var(--gray-border) 1px solid;
+
+    max-height: 0;
+    overflow: hidden;
+
+    position: fixed;
+    top: calc(20px + 0.8 * 2rem);
+    left: 0rem;
+    width: 100%;
+    transition: all 400ms ease-in-out;
+}
+
+#mobile-nav.visible {
+    /* display: block; */
+    max-height: 600px;
 }
 
 nav ul {
     list-style-type: none;
-    display: flex;
-    justify-content: space-around;
+    text-align: center;
+    /* display: flex; */
+    /* justify-content: space-around; */
 }
 
 nav ul li a {
     text-decoration: none;
-    display: block;
-    padding: 0.8rem;
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
     text-align: center;
     color: var(--main-text);
     transition: all 150ms ease;
@@ -107,6 +146,71 @@ nav ul li a:visited:hover {
 
 nav ul li a:visited {
     color: var(--main-text);
+}
+
+.switch input {
+    display: none;
+}
+
+.switch {
+    margin-inline-start: auto;
+    display: inline-block;
+    position: relative;
+    /* border: 1px solid red; */
+    width: 54px;
+    height: 28px;
+}
+
+.slider {
+    /* background-color: var(--main-bg); */
+    color: var(--main-text);
+    border: var(--main-text) 1px solid;
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    border-radius: 32px;
+    transition: all 150ms ease-in;
+}
+
+.slider::before {
+    background-color: var(--main-text);
+    height: 20px;
+    width: 20px;
+    position: absolute;
+    top: 3.5px;
+    /* bottom: 4px; */
+    left: 3.5px;
+    border-radius: 50%;
+    content: "";
+    transition: all 200ms ease;
+}
+
+input:checked + .slider::before {
+    transform: translateX(26px);
+}
+
+.slider .icon {
+    position: absolute;
+    top: 6px;
+    transition: all 100ms ease;
+}
+
+.slider .icon.light {
+    left: 6px;
+    visibility: hidden;
+}
+
+input:checked + .slider .icon.light {
+    visibility: visible;
+}
+
+.slider .icon.dark {
+    right: 6px;
+    visibility: visible;
+}
+
+input:checked + .slider .icon.dark {
+    visibility: hidden;
 }
 
 /* footer */
@@ -186,7 +290,7 @@ footer {
 /* main sections */
 
 section {
-    scroll-margin-top: 91px;
+    scroll-margin-top: 47px;
     width: clamp(280px, 65%, 800px);
     margin: 4.5rem auto;
     text-align: center;
@@ -716,10 +820,10 @@ h1 .name {
 
 /* Small devices (portrait tablets and large phones, 600px and up) */
 @media only screen and (min-width: 600px) {
-    nav ul {
-        justify-content: center;
-        gap: 90px;
-    }
+    /* nav ul {
+        justify-content: flex-end;
+        gap: 1.2rem;
+    } */
 
     #work > div {
         grid-template-columns: repeat(2, 1fr);
@@ -780,6 +884,36 @@ h1 .name {
         /* text-align: center; */
     }
 
+    header #show-menu,
+    #mobile-nav {
+        display: none;
+    }
+
+    header .title {
+        order: 1;
+    }
+
+    header .switch {
+        order: 3;
+    }
+
+    #desktop-nav {
+        display: inline-block;
+        padding: 0.5rem 1.2rem;
+        flex: 1;
+        order: 2;
+    }
+
+    #desktop-nav ul {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.4rem;
+    }
+
+    section {
+        scroll-margin-top: 52px;
+    }
+
     #skills > div {
         grid-template-columns: repeat(3, 1fr);
         grid-template-rows: 1fr;
@@ -795,7 +929,7 @@ h1 .name {
     }
 
     section {
-        scroll-margin-top: 51px;
+        scroll-margin-top: 60px;
     }
 
     #work > div {
