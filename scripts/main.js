@@ -101,6 +101,7 @@ const showDetailsModal = (event) => {
     detailsModal.querySelector("#repoLink").href = project.repoLink;
     if (project.demoLink) {
         detailsModal.querySelector("#demoLink").href = project.demoLink;
+        detailsModal.querySelector("#demoLink").style.display = "flex";
     } else {
         detailsModal.querySelector("#demoLink").href = "";
         detailsModal.querySelector("#demoLink").style.display = "none";
