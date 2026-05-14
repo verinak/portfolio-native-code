@@ -8,6 +8,26 @@ const toggleNavbar = () => {
         : navbar.classList.remove("visible");
 };
 
+window.onload = () => {
+    const savedTheme = localStorage.getItem("theme");
+    // console.log("savedTheme: ", savedTheme);
+
+    if (savedTheme) {
+        document.documentElement.dataset.theme = savedTheme;
+    }
+    if (savedTheme === "dark")
+        document.getElementById("themeToggle").checked = true;
+};
+
+const toggleTheme = (event) => {
+    // update html/css
+    const isDark = document.documentElement.dataset.theme === "dark";
+    document.documentElement.dataset.theme = isDark ? "light" : "dark";
+
+    // add to session storage
+    localStorage.setItem("theme", isDark ? "light" : "dark");
+};
+
 const copyIcon = (event) => {
     const copyIcon = document.getElementById("icon-copy");
     const copiedIcon = document.getElementById("icon-copied");
