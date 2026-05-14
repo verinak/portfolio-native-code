@@ -15,7 +15,7 @@
     <body>
         <div class="background"></div>
         <header>
-            <button id="show-menu" onclick="toggleNavbar()">
+            <button id="show-menu">
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="20"
@@ -47,11 +47,7 @@
             >
 
             <label class="switch" for="themeToggle">
-                <input
-                    type="checkbox"
-                    id="themeToggle"
-                    onchange="toggleTheme(event)"
-                />
+                <input type="checkbox" id="themeToggle" />
                 <span class="slider">
                     <svg
                         class="light icon"
@@ -257,150 +253,7 @@
             </section>
             <section id="work">
                 <h2>My Work</h2>
-                <div>
-                    <div class="project-card">
-                        <div class="card-image">
-                            <img src="assets/projects/flux-sound-studio.jpg" />
-                        </div>
-                        <div class="card-content">
-                            <h3>Music Website Landing Page</h3>
-                            <p class="description">
-                                Responsive, mobile-first landing page for a
-                                music recording studio.
-                            </p>
-                            <div class="pills">
-                                <span>Bootstrap</span>
-                                <span>HTML5</span>
-                                <span>CSS3</span>
-                            </div>
-                            <button
-                                id="flux"
-                                type="button"
-                                onclick="showDetailsModal(event)"
-                            >
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    height="16px"
-                                    viewBox="0 -960 960 960"
-                                    width="16px"
-                                    fill="currentColor"
-                                >
-                                    <path
-                                        d="m256-240-56-56 384-384H240v-80h480v480h-80v-344L256-240Z"
-                                    />
-                                </svg>
-                                View details
-                            </button>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div class="card-image">
-                            <img src="assets/projects/redoist.jpg" />
-                        </div>
-                        <div class="card-content">
-                            <h3>ReDoist: Full-Stack Task Manager</h3>
-                            <p class="description">
-                                A feature-rich, responsive To-do app with
-                                features like: task creation, advanced
-                                filtering, customizable user profiles, and
-                                Firebase integration for cross-device sync.
-                            </p>
-                            <div class="pills">
-                                <span>React</span>
-                                <span>TailwindCSS</span>
-                                <span>Firebase</span>
-                            </div>
-                            <button
-                                id="redoist"
-                                type="button"
-                                onclick="showDetailsModal(event)"
-                            >
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    height="16px"
-                                    viewBox="0 -960 960 960"
-                                    width="16px"
-                                    fill="currentColor"
-                                >
-                                    <path
-                                        d="m256-240-56-56 384-384H240v-80h480v480h-80v-344L256-240Z"
-                                    />
-                                </svg>
-                                View details
-                            </button>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div class="card-image">
-                            <img src="assets/projects/rankhacker.jpg" />
-                        </div>
-                        <div class="card-content">
-                            <h3>RankHacker: Online Coding Platform</h3>
-                            <p class="description">
-                                A HackerRank clone built using the MEAN stack.
-                            </p>
-                            <div class="pills">
-                                <span>Angular</span>
-                                <span>Express</span>
-                                <span>TypeScript</span>
-                                <span>MongoDB</span>
-                                <span>Bootstrap</span>
-                            </div>
-                            <button
-                                id="rankhacker"
-                                type="button"
-                                onclick="showDetailsModal(event)"
-                            >
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    height="16px"
-                                    viewBox="0 -960 960 960"
-                                    width="16px"
-                                    fill="currentColor"
-                                >
-                                    <path
-                                        d="m256-240-56-56 384-384H240v-80h480v480h-80v-344L256-240Z"
-                                    />
-                                </svg>
-                                View details
-                            </button>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <div class="card-image">
-                            <img src="assets/projects/mcp.jpg" />
-                        </div>
-                        <div class="card-content">
-                            <h3>NPM Registry MCP Server</h3>
-                            <p class="description">
-                                A simple Model Context Protocol (MCP) server
-                                that integrates with the NPM registry.
-                            </p>
-                            <div class="pills">
-                                <span>Node.js</span>
-                                <span>MCP</span>
-                            </div>
-                            <button
-                                id="mcp"
-                                type="button"
-                                onclick="showDetailsModal(event)"
-                            >
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    height="16px"
-                                    viewBox="0 -960 960 960"
-                                    width="16px"
-                                    fill="currentColor"
-                                >
-                                    <path
-                                        d="m256-240-56-56 384-384H240v-80h480v480h-80v-344L256-240Z"
-                                    />
-                                </svg>
-                                View details
-                            </button>
-                        </div>
-                    </div>
-                </div>
+                <div></div>
             </section>
             <section id="contact">
                 <h2>Let's Work Together</h2>
@@ -409,11 +262,7 @@
                     Whether you have a question or just want to connect, feel
                     free to reach out!
                 </p>
-                <button
-                    class="button-gradient"
-                    type="button"
-                    onclick="copyIcon()"
-                >
+                <button class="button-gradient" type="button" id="copy-email">
                     verinamichelk@gmail.com
                     <span>
                         <svg
@@ -589,7 +438,6 @@
                     class="button-plain round"
                     id="closeModal"
                     type="button"
-                    onclick="closeDetailsModal()"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -610,19 +458,8 @@
 
                 <h3></h3>
                 <img src="" />
-                <div class="description">
-                    <!-- <p>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                        Amet magnam provident perferendis nulla expedita ut
-                        consectetur adipisci omnis cum labore itaque similique
-                        atque error, qui voluptatum eveniet, aspernatur tenetur
-                        hic.
-                    </p> -->
-                </div>
-                <div class="pills">
-                    <!-- <span>Lorem</span>
-                    <span>Ipsum</span> -->
-                </div>
+                <div class="description"></div>
+                <div class="pills"></div>
                 <div class="links">
                     <a
                         id="demoLink"
@@ -674,6 +511,6 @@
                 </div>
             </div>
         </div>
-        <script src="scripts/main.js"></script>
+        <script src="scripts/main.js" type="module"></script>
     </body>
 </html>

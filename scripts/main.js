@@ -1,13 +1,28 @@
-let showNavbar = false;
+// TODO : refactor this mess
+import "../components/ProjectCard/ProjectCard.js";
+import { projectDetails } from "./projectDetails.js";
 
-const toggleNavbar = () => {
-    const navbar = document.querySelector("#mobile-nav");
-    showNavbar = !showNavbar;
-    showNavbar
-        ? navbar.classList.add("visible")
-        : navbar.classList.remove("visible");
-};
+//// displaying projects
+const projectGrid = document.querySelector("#work div");
+Object.entries(projectDetails).forEach(([key, project]) => {
+    const projectCard = document.createElement("project-card");
+    projectCard.setAttribute("cardTitle", project.title);
+    projectCard.setAttribute("imgSrc", project.image);
+    projectCard.setAttribute("tags", JSON.stringify(project.tags));
+    projectCard.setAttribute("btnId", key);
+    projectCard.textContent = project.summary;
 
+    // dispatch card click event
+    projectCard.addEventListener("card-click", (e) => {
+        // console.log("event dispatched");
+        // console.log(e.detail.id);
+        showDetailsModal(e.detail.id);
+    });
+
+    projectGrid.insertAdjacentElement("beforeend", projectCard);
+});
+
+//// color theme
 window.onload = () => {
     const savedTheme = localStorage.getItem("theme");
     // console.log("savedTheme: ", savedTheme);
@@ -28,6 +43,10 @@ const toggleTheme = (event) => {
     localStorage.setItem("theme", isDark ? "light" : "dark");
 };
 
+const themeToggleCheck = document.getElementById("themeToggle");
+themeToggleCheck.addEventListener("change", toggleTheme);
+
+//// copy email
 const copyIcon = (event) => {
     const copyIcon = document.getElementById("icon-copy");
     const copiedIcon = document.getElementById("icon-copied");
@@ -44,58 +63,30 @@ const copyIcon = (event) => {
 
     // console.log("copied!!");
 };
+const copyEmailBtn = document.getElementById("copy-email");
+copyEmailBtn.addEventListener("click", copyIcon);
 
-const projectDetails = {
-    flux: {
-        title: "Music Website Landing Page",
-        description: [
-            "Responsive, mobile-first landing page for a music recording studio.",
-            "Translated Canva design into a responsive, mobile-first landing page, ensuring cross-browser compatibility.",
-        ],
-        tags: ["Bootstrap", "HTML5", "CSS3"],
-        image: "assets/projects/flux-sound-studio.jpg",
-        demoLink: "https://verinak.github.io/music-website-clone/",
-        repoLink: "https://github.com/verinak/music-website-clone",
-    },
-    redoist: {
-        title: "ReDoist: Full-Stack Task Manager",
-        description: [
-            "A feature-rich, responsive To-do app with features like: task creation, advanced filtering, customizable user profiles, and Firebase integration for cross-device sync.",
-            "Engineered a task synchronization flow that migrates guest users’ local data (LocalStorage) to a cloud database (Firestore) on user authentication, ensuring zero data loss.",
-        ],
-        tags: ["React", "TailwindCSS", "Firebase"],
-        image: "assets/projects/redoist.jpg",
-        demoLink: "https://verinak.github.io/react-todo-app/",
-        repoLink: "https://github.com/verinak/react-todo-app",
-    },
-    rankhacker: {
-        title: "RankHacker: Online Coding Platform",
-        description: [
-            "A HackerRank clone built using the MEAN stack.",
-            "Simulates coding challenges, submissions, and evaluation",
-            "Integrated CodeMirror for real-time syntax highlighting and optimized MongoDB aggregation pipelines to deliver low-latency user performance analytics.",
-        ],
-        tags: ["Angular", "Express", "TypeScript", "MongodDB", "Bootstrap"],
-        image: "assets/projects/rankhacker.jpg",
-        repoLink: "https://github.com/verinak/my-hackerrank-demo",
-    },
-    mcp: {
-        title: "NPM Registry MCP Server",
-        description: [
-            "A simple Model Context Protocol (MCP) server that integrates with the NPM registry.",
-        ],
-        tags: ["Node.js", "MCP"],
-        image: "assets/projects/mcp.jpg",
-        repoLink: "https://github.com/verinak/npm-registry-mcp",
-    },
+//// navbar menu
+let showNavbar = false;
+
+const toggleNavbar = () => {
+    const navbar = document.querySelector("#mobile-nav");
+    showNavbar = !showNavbar;
+    showNavbar
+        ? navbar.classList.add("visible")
+        : navbar.classList.remove("visible");
 };
+const showMenuBtn = document.getElementById("show-menu");
+showMenuBtn.addEventListener("click", toggleNavbar);
 
+////modal
 const detailsModal = document.getElementById("modal");
 const modalContent = document.querySelector("#modal .modal-content");
 
-const showDetailsModal = (event) => {
+const showDetailsModal = (id) => {
     // console.log(event.target.id);
-    const project = projectDetails[event.target.id];
+    console.log(id);
+    const project = projectDetails[id];
     detailsModal.querySelector("h3").textContent = project.title;
     detailsModal.querySelector("img").src = project.image;
     detailsModal.querySelector("#repoLink").href = project.repoLink;
@@ -145,6 +136,10 @@ const closeDetailsModal = () => {
         detailsModal.style.webkitAnimationName = "fadeIn";
     }, 400);
 };
+const closeModalBtn = document.getElementById("closeModal");
+closeModalBtn.addEventListener("click", closeDetailsModal);
+
+// global listeners
 
 // When the user clicks anywhere outside of the modal, close it
 // and close nav menu when user clicks outside
