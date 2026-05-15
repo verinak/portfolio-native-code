@@ -45,9 +45,12 @@ nav {
 
 #mobile-nav {
     /* display: none; */
-    background-color: color-mix(in srgb, var(--main-bg), transparent 50%);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    /* backdrop filter doesn't work inside header */
+    /*and moving nav outside header looks weird in keyboard navigation */
+    /* and i'm too tired to fix it so the ugly non-blurred background stays for now */
+    background-color: color-mix(in srgb, var(--main-bg), transparent 35%);
+    /* -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px); */
     border-bottom: var(--gray-border) 1px solid;
 
     max-height: 0;
@@ -114,7 +117,7 @@ nav ul li a:visited {
 }
 
 .slider {
-    /* background-color: var(--main-bg); */
+    background-color: var(--btn-plain-bg);
     color: var(--main-text);
     border: var(--main-text) 1px solid;
     position: absolute;
