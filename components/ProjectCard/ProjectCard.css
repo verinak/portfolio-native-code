@@ -59,7 +59,7 @@
 
 .card-content button {
     border: none;
-    outline: none;
+    /* outline: none; */
     background-color: transparent;
     font-family: inherit;
     font-size: 0.9rem;
@@ -73,6 +73,7 @@
     align-items: center;
     gap: 0.2rem;
     width: fit-content;
+    border-radius: 3px;
 }
 
 .card-content button svg {

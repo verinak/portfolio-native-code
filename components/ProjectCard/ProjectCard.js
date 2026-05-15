@@ -6,6 +6,7 @@ class ProjectCard extends HTMLElement {
 
         const title = this.getAttribute("cardTitle");
         const src = this.getAttribute("imgSrc");
+        const alt = this.getAttribute("imgAlt");
         const content = this.innerHTML;
         const id = this.getAttribute("btnId");
         const tags = JSON.parse(this.getAttribute("tags"));
@@ -21,7 +22,7 @@ class ProjectCard extends HTMLElement {
         shadow.innerHTML = `
         <div class="project-card">
             <div class="card-image">
-                <img src=${src} />
+                <img src=${src} alt=${alt}/>
             </div>
             <div class="card-content">
                 <h3>${title}</h3>
@@ -34,8 +35,10 @@ class ProjectCard extends HTMLElement {
                 <button
                     id=${id}
                     type="button"
+                    aria-label=\"View project details for ${title} \"
                 >
                     <svg
+                        aria-hidden="true"
                         xmlns="http://www.w3.org/2000/svg"
                         height="16px"
                         viewBox="0 -960 960 960"

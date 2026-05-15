@@ -28,6 +28,7 @@
     --shadow-color: rgba(77, 77, 87, 0.19);
     --modal-bg: rgba(137, 137, 160, 0.5);
     --btn-plain-bg: #ffffff93;
+    --focus-outline: #4cb0fd;
 
     --primary-border: color-mix(
         in srgb,
@@ -55,6 +56,7 @@
     --shadow-color: rgba(79, 52, 109, 0.797);
     --modal-bg: rgba(47, 47, 67, 0.5);
     --btn-plain-bg: #2e2e3a93;
+    --focus-outline: #98c1ff;
 }
 
 /* text utilities */

@@ -8,6 +8,7 @@ Object.entries(projectDetails).forEach(([key, project]) => {
     const projectCard = document.createElement("project-card");
     projectCard.setAttribute("cardTitle", project.title);
     projectCard.setAttribute("imgSrc", project.image);
+    projectCard.setAttribute("imgAlt", project.altText);
     projectCard.setAttribute("tags", JSON.stringify(project.tags));
     projectCard.setAttribute("btnId", key);
     projectCard.textContent = project.summary;
@@ -19,6 +20,7 @@ Object.entries(projectDetails).forEach(([key, project]) => {
         showDetailsModal(e.detail.id);
     });
 
+    projectCard.setAttribute("id", key);
     projectGrid.insertAdjacentElement("beforeend", projectCard);
 });
 
@@ -69,26 +71,35 @@ copyEmailBtn.addEventListener("click", copyIcon);
 //// navbar menu
 let showNavbar = false;
 
+const showMenuBtn = document.getElementById("show-menu");
 const toggleNavbar = () => {
     const navbar = document.querySelector("#mobile-nav");
     showNavbar = !showNavbar;
     showNavbar
         ? navbar.classList.add("visible")
         : navbar.classList.remove("visible");
+    // set aria
+    showMenuBtn.setAttribute(
+        "aria-label",
+        showNavbar ? "Close navigation menu" : "Open navigation menu",
+    );
+    showMenuBtn.setAttribute("aria-expanded", showNavbar);
 };
-const showMenuBtn = document.getElementById("show-menu");
 showMenuBtn.addEventListener("click", toggleNavbar);
 
 ////modal
 const detailsModal = document.getElementById("modal");
 const modalContent = document.querySelector("#modal .modal-content");
+let openProjectId = "";
 
 const showDetailsModal = (id) => {
     // console.log(event.target.id);
     console.log(id);
     const project = projectDetails[id];
     detailsModal.querySelector("h3").textContent = project.title;
-    detailsModal.querySelector("img").src = project.image;
+    const img = detailsModal.querySelector("img");
+    img.src = project.image;
+    img.alt = project.altText;
     detailsModal.querySelector("#repoLink").href = project.repoLink;
     if (project.demoLink) {
         detailsModal.querySelector("#demoLink").href = project.demoLink;
@@ -117,6 +128,9 @@ const showDetailsModal = (id) => {
 
     // show modal
     detailsModal.style.display = "block";
+    // handle focus for accessibilty
+    detailsModal.querySelector("#closeModal").focus();
+    openProjectId = id;
 };
 
 const closeDetailsModal = () => {
@@ -135,6 +149,16 @@ const closeDetailsModal = () => {
         detailsModal.style.animationName = "fadeIn";
         detailsModal.style.webkitAnimationName = "fadeIn";
     }, 400);
+
+    // handle focus for accessibilty
+    const projectCard = document.querySelector(`project-card#${openProjectId}`);
+    const detailsButton = projectCard.shadowRoot.querySelector(
+        `button#${openProjectId}`,
+    );
+    detailsButton.focus();
+
+    // console.log(projectFocused);
+    document.querySelector("#work h2").focus();
 };
 const closeModalBtn = document.getElementById("closeModal");
 closeModalBtn.addEventListener("click", closeDetailsModal);
@@ -165,7 +189,11 @@ document.addEventListener("keydown", (event) => {
             toggleNavbar();
         }
 
-        if (detailsModal.style.display === "none") return;
+        if (
+            !detailsModal.style.display ||
+            detailsModal.style.display === "none"
+        )
+            return;
         closeDetailsModal();
     }
 });

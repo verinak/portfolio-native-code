@@ -9,6 +9,8 @@ export const projectDetails = {
         ],
         tags: ["Bootstrap", "HTML5", "CSS3"],
         image: "assets/projects/flux-sound-studio.webp",
+        altText:
+            'Hero section for Flux Sound Studio featuring the slogan "Where Sound Takes Shape" over a blurred recording studio background.',
         demoLink: "https://verinak.github.io/music-website-clone/",
         repoLink: "https://github.com/verinak/music-website-clone",
     },
@@ -22,6 +24,8 @@ export const projectDetails = {
         ],
         tags: ["React", "TailwindCSS", "Firebase"],
         image: "assets/projects/redoist.webp",
+        altText:
+            "Interface of ReDoist, showing a task list with priority-coded markers and a sidebar containing filters for search, status, and due dates.",
         demoLink: "https://verinak.github.io/react-todo-app/",
         repoLink: "https://github.com/verinak/react-todo-app",
     },
@@ -35,6 +39,8 @@ export const projectDetails = {
         ],
         tags: ["Angular", "Express", "TypeScript", "MongodDB", "Bootstrap"],
         image: "assets/projects/rankhacker.webp",
+        altText:
+            'Landing page for RankHacker, featuring the headline "Code. Test. Improve." and two buttons labeled "Get Started" and "Explore Topics".',
         repoLink: "https://github.com/verinak/my-hackerrank-demo",
     },
     mcp: {
@@ -46,6 +52,8 @@ export const projectDetails = {
         ],
         tags: ["Node.js", "MCP"],
         image: "assets/projects/mcp.webp",
+        altText:
+            "A screenshot of a chat interface showing an AI assistant successfully adding @modelcontextprotocol/sdk to a user's starred packages.",
         repoLink: "https://github.com/verinak/npm-registry-mcp",
     },
 };

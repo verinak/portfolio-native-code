@@ -15,7 +15,7 @@ header {
 
 header #show-menu {
     border: none;
-    outline: none;
+    /* outline: none; */
     background-color: transparent;
     font: inherit;
     color: var(--main-text);
@@ -30,6 +30,8 @@ header .title a {
     text-decoration: none;
     font-size: 1.2rem;
     color: var(--heading-text);
+    border-radius: 3px;
+    padding: 0.2rem;
 }
 
 nav {
@@ -50,6 +52,7 @@ nav {
 
     max-height: 0;
     overflow: hidden;
+    visibility: hidden; /*hide from screen readers*/
 
     position: fixed;
     top: calc(20px + 0.8 * 2rem);
@@ -61,6 +64,14 @@ nav {
 #mobile-nav.visible {
     /* display: block; */
     max-height: 600px;
+    visibility: visible;
+}
+
+#mobile-nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin: 0.3rem;
 }
 
 nav ul {
@@ -76,7 +87,9 @@ nav ul li a {
     padding: 0.4rem 0.8rem;
     text-align: center;
     color: var(--main-text);
+    width: 100%;
     transition: all 150ms ease;
+    border-radius: 3px;
 }
 
 nav ul li a:hover,
@@ -89,7 +102,7 @@ nav ul li a:visited {
 }
 
 .switch input {
-    display: none;
+    /* display: none; */
 }
 
 .switch {
@@ -125,6 +138,11 @@ nav ul li a:visited {
 
 input:checked + .slider::before {
     transform: translateX(26px);
+}
+
+input:focus-visible + .slider {
+    outline: 2px solid var(--focus-outline);
+    outline-offset: 3px;
 }
 
 .slider .icon {

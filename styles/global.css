@@ -28,8 +28,8 @@ h3 {
 .button-gradient,
 .button-plain {
     padding: 0.5rem 1.2rem;
-    /* border: none; */
-    outline: none;
+    border: none;
+    /* outline: none; */
     border-radius: 20px;
     display: inline-block;
     text-decoration: none;
@@ -79,6 +79,34 @@ h3 {
         var(--color-primary-dark),
         transparent 90%
     );
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Remove default for everything */
+*:focus {
+    outline: none;
+}
+
+/* Add custom styling for keyboard navigation only */
+*:focus-visible {
+    outline: 2px solid var(--focus-outline);
+    outline-offset: 3px;
+    /* border-radius: 3px; */
+}
+
+.focus-transition {
+    transition: all 150ms ease-in;
 }
 
 /* medium */
