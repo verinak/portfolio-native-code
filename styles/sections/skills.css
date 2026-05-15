@@ -12,10 +12,10 @@
 }
 
 #skills .container {
-    text-align: start;
     padding: 1rem 1.4rem;
-    border: color-mix(in srgb, var(--color-primary-dark), transparent 60%) 1px
-        solid;
+    text-align: start;
+    /* a transparent border is glitching on chrome android when in landscape ??? */
+    border: 1px solid var(--main-bg);
     border-radius: 20px;
     background-color: color-mix(in srgb, var(--main-bg), transparent 60%);
     /* backdrop-filter: blur(10px); */
