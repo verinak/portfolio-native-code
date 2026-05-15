@@ -1,11 +1,10 @@
 export const projectDetails = {
     flux: {
-        title: "Music Website Landing Page",
+        title: "Flux Sound Studio Landing Page",
         summary:
             "Responsive, mobile-first landing page for a music recording studio.",
         description: [
-            "Responsive, mobile-first landing page for a music recording studio.",
-            "Translated Canva design into a responsive, mobile-first landing page, ensuring cross-browser compatibility.",
+            "Responsive, mobile-first landing page for a music recording studio. Translated from Canva design into a responsive, mobile-first landing page.",
         ],
         tags: ["Bootstrap", "HTML5", "CSS3"],
         image: "assets/projects/flux-sound-studio.webp",
@@ -19,8 +18,8 @@ export const projectDetails = {
         summary:
             "A feature-rich, responsive To-do app with Firebase integration for cross-device sync.",
         description: [
-            "A feature-rich, responsive To-do app with features like: task creation, advanced filtering, customizable user profiles, and Firebase integration for cross-device sync.",
-            "Engineered a task synchronization flow that migrates guest users’ local data (LocalStorage) to a cloud database (Firestore) on user authentication, ensuring zero data loss.",
+            "A feature-rich, responsive To-do app with features like:task creation, advanced filtering, customizable user profiles, and Firebase integration for cross-device sync.",
+            "I designed the <strong>task synchronization flow</strong> so that users can start using the app instantly and have their tasks saved locally, then later sign in with Google and sync their data to the cloud.",
         ],
         tags: ["React", "TailwindCSS", "Firebase"],
         image: "assets/projects/redoist.webp",
@@ -33,9 +32,9 @@ export const projectDetails = {
         title: "RankHacker: Online Coding Platform",
         summary: "A HackerRank clone built using the MEAN stack.",
         description: [
-            "A HackerRank clone built using the MEAN stack.",
-            "Simulates coding challenges, submissions, and evaluation",
-            "Integrated CodeMirror for real-time syntax highlighting and optimized MongoDB aggregation pipelines to deliver low-latency user performance analytics.",
+            "An online coding platform built using TypeScript and the MEAN stack, inspired by HackerRank.",
+            "Key Features:",
+            "<ul> <li>User authentication (login &amp; signup)</li> <li>Browse and filter coding challenges</li> <li>Problem listing with difficulty filtering</li> <li>Built-in code editor (CodeMirror)</li>  <li>Submit and evaluate solutions (powered by Judge0, in progress)</li> <li>User dashboard with basic analytics</li> </ul>",
         ],
         tags: ["Angular", "Express", "TypeScript", "MongodDB", "Bootstrap"],
         image: "assets/projects/rankhacker.webp",
@@ -46,9 +45,9 @@ export const projectDetails = {
     mcp: {
         title: "NPM Registry MCP Server",
         summary:
-            "A simple Model Context Protocol (MCP) server that integrates with the NPM registry.",
+            "A local Model Context Protocol (MCP) server that integrates with the NPM registry.",
         description: [
-            "A simple Model Context Protocol (MCP) server that integrates with the NPM registry.",
+            "A local MCP (Model Context Protocol) server that integrates with the NPM registry API, built using Node.js. It enables MCP clients (LLMs) to explore, search, and manage packages programmatically.",
         ],
         tags: ["Node.js", "MCP"],
         image: "assets/projects/mcp.webp",

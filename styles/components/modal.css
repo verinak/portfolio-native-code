@@ -88,6 +88,11 @@
     margin-top: 1.2rem;
 }
 
+ul {
+    list-style-position: inside;
+    margin-inline-start: 1rem;
+}
+
 @-webkit-keyframes fadeIn {
     from {
         opacity: 0;
