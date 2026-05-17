@@ -236,6 +236,9 @@ document.addEventListener("keydown", (event) => {
 
 // on window history change (back/forward buttons)
 window.addEventListener("popstate", () => {
+    if (!detailsModal.style.display || detailsModal.style.display === "none")
+        return;
+
     const url = new URL(window.location);
     const projectId = url.searchParams.get("project");
 
