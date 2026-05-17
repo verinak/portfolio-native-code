@@ -23,7 +23,7 @@ class ProjectCard extends HTMLElement {
         );
 
         shadow.innerHTML = `
-        <div class="project-card">
+        <div class="project-card reveal">
             <div class="card-image">
                 <img src=${src} alt=\"${alt}\"/>
             </div>

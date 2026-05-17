@@ -109,6 +109,45 @@ h3 {
     transition: all 150ms ease-in;
 }
 
+/* fade in on scroll */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+}
+
+/* When JS fallback is used */
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s ease;
+}
+
+/* when CSS scroll-driven animations are supported */
+@supports (animation-timeline: view()) {
+    .reveal {
+        opacity: 1; /* animation handles visibility */
+        transform: none;
+
+        animation: fadeUp both ease-out;
+        animation-timeline: view();
+        animation-range: entry 10% cover 30%;
+    }
+
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
 /* medium */
 @media only screen and (min-width: 768px) {
     :target {

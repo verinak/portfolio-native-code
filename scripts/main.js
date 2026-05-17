@@ -248,3 +248,27 @@ window.addEventListener("popstate", () => {
         closeDetailsModal();
     }
 });
+
+// fade in animation on scroll
+const prefersNative = CSS.supports("animation-timeline", "view()");
+
+// If CSS scroll animations are supported, do NOTHING
+if (!prefersNative) {
+    const elements = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target); // run once
+                }
+            });
+        },
+        {
+            threshold: 0.15,
+        },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+}
