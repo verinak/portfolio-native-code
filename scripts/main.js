@@ -93,7 +93,7 @@ const modalContent = document.querySelector("#modal .modal-content");
 
 const showDetailsModal = (id) => {
     // console.log(event.target.id);
-    console.log(id);
+    // console.log(id);
     const project = projectDetails[id];
     detailsModal.querySelector("h3").textContent = project.title;
     const img = detailsModal.querySelector("img");
@@ -236,15 +236,12 @@ document.addEventListener("keydown", (event) => {
 
 // on window history change (back/forward buttons)
 window.addEventListener("popstate", () => {
-    console.log("in popstate");
     const url = new URL(window.location);
     const projectId = url.searchParams.get("project");
 
     if (projectId) {
-        console.log("in popstate show modal");
         showDetailsModal(projectId);
     } else {
-        console.log("in popstate close modal");
         closeDetailsModal();
     }
 });

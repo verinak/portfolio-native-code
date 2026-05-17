@@ -7,8 +7,8 @@ class ProjectCard extends HTMLElement {
         const title = this.getAttribute("cardTitle");
         const src = this.getAttribute("imgSrc");
         const alt = this.getAttribute("imgAlt");
-        console.log(this.getAttribute("imgAlt"));
-        console.log(alt);
+        // console.log(this.getAttribute("imgAlt"));
+        // console.log(alt);
 
         const content = this.innerHTML;
         const id = this.getAttribute("btnId");
