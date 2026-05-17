@@ -6,6 +6,7 @@ import { projectDetails } from "./projectDetails.js";
 const projectGrid = document.querySelector("#work div");
 Object.entries(projectDetails).forEach(([key, project]) => {
     const projectCard = document.createElement("project-card");
+    projectCard.classList.add("reveal");
     projectCard.setAttribute("cardTitle", project.title);
     projectCard.setAttribute("imgSrc", project.image);
     projectCard.setAttribute("imgAlt", project.altText);
