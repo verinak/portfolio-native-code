@@ -17,7 +17,7 @@ Object.entries(projectDetails).forEach(([key, project]) => {
     projectCard.addEventListener("card-click", (e) => {
         // console.log("event dispatched");
         // console.log(e.detail.id);
-        showDetailsModal(e.detail.id);
+        showProjectDetails(e.detail.id);
     });
 
     projectCard.setAttribute("id", key);
@@ -90,7 +90,6 @@ showMenuBtn.addEventListener("click", toggleNavbar);
 ////modal
 const detailsModal = document.getElementById("modal");
 const modalContent = document.querySelector("#modal .modal-content");
-let openProjectId = "";
 
 const showDetailsModal = (id) => {
     // console.log(event.target.id);
@@ -130,10 +129,13 @@ const showDetailsModal = (id) => {
     detailsModal.style.display = "block";
     // handle focus for accessibilty
     detailsModal.querySelector("#closeModal").focus();
-    openProjectId = id;
+    // openProjectId = id;
 };
 
 const closeDetailsModal = () => {
+    // const url = new URL(window.location);
+    // const projectId = url.searchParams.get("project");
+
     modalContent.style.animationName = "slideOut";
     modalContent.style.webkitAnimationName = "slideOut";
 
@@ -151,19 +153,53 @@ const closeDetailsModal = () => {
     }, 400);
 
     // handle focus for accessibilty
-    const projectCard = document.querySelector(`project-card#${openProjectId}`);
+    const url = new URL(window.location);
+    const projectId = url.searchParams.get("project");
+
+    const projectCard = document.querySelector(`project-card#${projectId}`);
     const detailsButton = projectCard.shadowRoot.querySelector(
-        `button#${openProjectId}`,
+        `button#${projectId}`,
     );
     detailsButton.focus();
 
     // console.log(projectFocused);
     document.querySelector("#work h2").focus();
 };
+
+const showProjectDetails = (id) => {
+    // show modal
+    showDetailsModal(id);
+
+    // update query params and browser history
+    const url = new URL(window.location);
+    url.searchParams.set("project", id);
+    history.pushState({ projectId: id }, "", url);
+};
+
+const hideProjectDetails = () => {
+    // close modal
+    closeDetailsModal();
+
+    // update query params and browser history
+    const url = new URL(window.location);
+    url.searchParams.delete("project");
+    history.pushState({}, "", url);
+};
+
 const closeModalBtn = document.getElementById("closeModal");
-closeModalBtn.addEventListener("click", closeDetailsModal);
+closeModalBtn.addEventListener("click", hideProjectDetails);
 
 // global listeners
+
+// open project modal if url has project
+window.addEventListener("load", () => {
+    const url = new URL(window.location);
+    const projectId = url.searchParams.get("project");
+
+    if (projectId) {
+        showDetailsModal(projectId);
+    }
+});
 
 // When the user clicks anywhere outside of the modal, close it
 // and close nav menu when user clicks outside
@@ -171,7 +207,7 @@ window.onclick = (event) => {
     // console.log(event.target);
     // if user clicks the modal div (background) not modal-content
     if (event.target == detailsModal) {
-        closeDetailsModal();
+        hideProjectDetails();
     }
     // close navbar
     if (showNavbar) {
@@ -194,6 +230,21 @@ document.addEventListener("keydown", (event) => {
             detailsModal.style.display === "none"
         )
             return;
+        hideProjectDetails();
+    }
+});
+
+// on window history change (back/forward buttons)
+window.addEventListener("popstate", () => {
+    console.log("in popstate");
+    const url = new URL(window.location);
+    const projectId = url.searchParams.get("project");
+
+    if (projectId) {
+        console.log("in popstate show modal");
+        showDetailsModal(projectId);
+    } else {
+        console.log("in popstate close modal");
         closeDetailsModal();
     }
 });
